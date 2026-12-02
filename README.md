@@ -36,6 +36,42 @@ in
 </tr>
 </table>
 
+<details>
+<summary>SCREAMING_SNAKE_CASE (<code>TO_SCREAMING_SNAKE_CASE</code>, <code>SCREAMING_SNAKIFY_ATTRS</code>, <code>SCREAMING_SNAKE_IMPORT</code>)</summary>
+
+<table>
+<tr><th>before</th><th>after</th></tr>
+<tr>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dirOf path;
+  files = builtins.readDir dir;
+  names = lib.attrNames files;
+in
+{
+  file = baseNameOf path;
+  json = builtins.toJSON names;
+  str = builtins.toFile "p" (toString dir);
+}</code></pre></td>
+<td><pre lang="nix"><code># _module.args.LIB = lib;
+{ LIB }:
+let
+  PATH = ./flake.nix;
+  DIR = DIR_OF PATH;
+  FILES = BUILTINS.READ_DIR DIR;
+  NAMES = LIB.ATTR_NAMES FILES;
+in
+{
+  FILE = BASE_NAME_OF PATH;
+  JSON = BUILTINS.TO_JSON NAMES;
+  STR = BUILTINS.TO_FILE "p" (TO_STRING DIR);
+}</code></pre></td>
+</tr>
+</table>
+
+</details>
+
 ## Usage
 
 Add the library to your flake inputs:
@@ -175,3 +211,11 @@ Attribute names pointing to sets containing `outPath` or `__functor` are still r
 ### `snake_import`
 
 Imports a Nix expression file using a scope with `snake_case` aliases for builtins and primops, and propagates that scope through nested imports.
+
+### Other Naming Conventions
+
+The following functions provide identical behavior for other naming conventions:
+
+| Case Style | `to_snake_case` | `snakify_attrs` | `snake_import` |
+| :--- | :--- | :--- | :--- |
+| `SCREAMING_SNAKE_CASE` | `TO_SCREAMING_SNAKE_CASE` | `SCREAMING_SNAKIFY_ATTRS` | `SCREAMING_SNAKE_IMPORT` |
