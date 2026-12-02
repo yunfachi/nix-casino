@@ -88,7 +88,7 @@ let
     }@args:
     {
       target,
-      keep_original ? true,
+      keepOriginal ? true,
       depth ? 0,
       skip ? [
         "systems"
@@ -121,7 +121,7 @@ let
               }) names
             );
           in
-          if keep_original then renamed // updated else renamed;
+          if keepOriginal then renamed // updated else renamed;
 
       goUnlimited = prefix: attrs: transform prefix goUnlimited attrs;
 
