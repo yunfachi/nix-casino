@@ -70,12 +70,93 @@ let
     else
       toUpper (builtins.substring 0 1 part) + toLower (builtins.substring 1 (len - 1) part);
 
-  toSnakeCase' =
+  styleArgs = {
+    snakeCase = {
+      scream = false;
+      keepAcronyms = false;
+      capitalize = false;
+      sep = "_";
+    };
+    snakeCaseKeepAcronyms = {
+      scream = false;
+      keepAcronyms = true;
+      capitalize = false;
+      sep = "_";
+    };
+    pascalCase = {
+      scream = false;
+      keepAcronyms = false;
+      capitalize = true;
+      sep = "";
+    };
+    pascalCaseKeepAcronyms = {
+      scream = false;
+      keepAcronyms = true;
+      capitalize = true;
+      sep = "";
+    };
+    screamingSnakeCase = {
+      scream = true;
+      keepAcronyms = false;
+      capitalize = false;
+      sep = "_";
+    };
+    kebabCase = {
+      scream = false;
+      keepAcronyms = false;
+      capitalize = false;
+      sep = "-";
+    };
+    kebabCaseKeepAcronyms = {
+      scream = false;
+      keepAcronyms = true;
+      capitalize = false;
+      sep = "-";
+    };
+    cobolCase = {
+      scream = true;
+      keepAcronyms = false;
+      capitalize = false;
+      sep = "-";
+    };
+    trainCase = {
+      scream = false;
+      keepAcronyms = false;
+      capitalize = true;
+      sep = "-";
+    };
+    trainCaseKeepAcronyms = {
+      scream = false;
+      keepAcronyms = true;
+      capitalize = true;
+      sep = "-";
+    };
+    flatCase = {
+      scream = false;
+      keepAcronyms = false;
+      capitalize = false;
+      sep = "";
+    };
+    flatCaseKeepAcronyms = {
+      scream = false;
+      keepAcronyms = true;
+      capitalize = false;
+      sep = "";
+    };
+    upperFlatCase = {
+      scream = true;
+      keepAcronyms = false;
+      capitalize = false;
+      sep = "";
+    };
+  };
+
+  toCase =
     {
-      scream ? false,
-      keepAcronyms ? false,
-      capitalize ? false,
-      sep ? "_",
+      scream,
+      keepAcronyms,
+      capitalize,
+      sep,
       ...
     }:
     string:
@@ -139,12 +220,12 @@ let
       builtins.map (part: if builtins.isList part then builtins.head part else transformPart part) step2
     );
 
-  snakifyAttrs' =
+  casifyAttrs =
     {
-      scream ? false,
-      keepAcronyms ? false,
-      capitalize ? false,
-      sep ? "_",
+      scream,
+      keepAcronyms,
+      capitalize,
+      sep,
       ...
     }@args:
     {
@@ -177,7 +258,7 @@ let
 
             renamed = builtins.listToAttrs (
               builtins.map (name: {
-                name = toSnakeCase' args name;
+                name = toCase args name;
                 value = updated.${name};
               }) names
             );
@@ -206,16 +287,16 @@ let
     "toString"
   ];
 
-  snakeImport' =
+  caseImport =
     {
-      scream ? false,
-      keepAcronyms ? false,
-      capitalize ? false,
-      sep ? "_",
+      scream,
+      keepAcronyms,
+      capitalize,
+      sep,
       ...
     }@args:
     let
-      snakeBuiltins = snakifyAttrs' args {
+      caseBuiltins = casifyAttrs args {
         target = builtins;
         depth = 0;
         skip = [ ];
@@ -227,7 +308,7 @@ let
           if builtins.hasAttr name builtins then
             [
               {
-                name = toSnakeCase' args name;
+                name = toCase args name;
                 value = builtins.getAttr name builtins;
               }
             ]
@@ -243,21 +324,21 @@ let
             scopedImport =
               extraScope:
               let
-                snakifiedExtra = snakifyAttrs' args { target = extraScope; };
+                casedExtra = casifyAttrs args { target = extraScope; };
               in
-              builtins.scopedImport (mkScope (currentExtra // snakifiedExtra));
+              builtins.scopedImport (mkScope (currentExtra // casedExtra));
 
             import = builtins.scopedImport scope;
           };
 
-          imports = snakifyAttrs' args {
+          imports = casifyAttrs args {
             target = baseImports;
             depth = 1;
             skip = [ ];
           };
 
           builtin =
-            snakeBuiltins
+            caseBuiltins
             // imports
             // {
               builtins = builtin;
@@ -275,135 +356,57 @@ let
     builtins.scopedImport (mkScope { });
 in
 {
-  inherit snakifyAttrs' toSnakeCase' snakeImport';
+  inherit casifyAttrs toCase caseImport;
 
-  snakify_attrs = snakifyAttrs' { };
-  to_snake_case = toSnakeCase' { };
-  snake_import = snakeImport' { };
+  snakify_attrs = casifyAttrs styleArgs.snakeCase;
+  to_snake_case = toCase styleArgs.snakeCase;
+  snake_import = caseImport styleArgs.snakeCase;
 
-  snakify_attrs_keep_acronyms = snakifyAttrs' { keepAcronyms = true; };
-  to_snake_case_keep_acronyms = toSnakeCase' { keepAcronyms = true; };
-  snake_import_keep_acronyms = snakeImport' { keepAcronyms = true; };
+  snakify_attrs_keep_acronyms = casifyAttrs styleArgs.snakeCaseKeepAcronyms;
+  to_snake_case_keep_acronyms = toCase styleArgs.snakeCaseKeepAcronyms;
+  snake_import_keep_acronyms = caseImport styleArgs.snakeCaseKeepAcronyms;
 
-  PascalifyAttrs = snakifyAttrs' {
-    sep = "";
-    capitalize = true;
-  };
-  ToPascalCase = toSnakeCase' {
-    sep = "";
-    capitalize = true;
-  };
-  PascalImport = snakeImport' {
-    sep = "";
-    capitalize = true;
-  };
+  PascalifyAttrs = casifyAttrs styleArgs.pascalCase;
+  ToPascalCase = toCase styleArgs.pascalCase;
+  PascalImport = caseImport styleArgs.pascalCase;
 
-  PascalifyAttrsKeepAcronyms = snakifyAttrs' {
-    sep = "";
-    capitalize = true;
-    keepAcronyms = true;
-  };
-  ToPascalCaseKeepAcronyms = toSnakeCase' {
-    sep = "";
-    capitalize = true;
-    keepAcronyms = true;
-  };
-  PascalImportKeepAcronyms = snakeImport' {
-    sep = "";
-    capitalize = true;
-    keepAcronyms = true;
-  };
+  PascalifyAttrsKeepAcronyms = casifyAttrs styleArgs.pascalCaseKeepAcronyms;
+  ToPascalCaseKeepAcronyms = toCase styleArgs.pascalCaseKeepAcronyms;
+  PascalImportKeepAcronyms = caseImport styleArgs.pascalCaseKeepAcronyms;
 
-  SCREAMING_SNAKIFY_ATTRS = snakifyAttrs' { scream = true; };
-  TO_SCREAMING_SNAKE_CASE = toSnakeCase' { scream = true; };
-  SCREAMING_SNAKE_IMPORT = snakeImport' { scream = true; };
+  SCREAMING_SNAKIFY_ATTRS = casifyAttrs styleArgs.screamingSnakeCase;
+  TO_SCREAMING_SNAKE_CASE = toCase styleArgs.screamingSnakeCase;
+  SCREAMING_SNAKE_IMPORT = caseImport styleArgs.screamingSnakeCase;
 
-  kebabify-attrs = snakifyAttrs' { sep = "-"; };
-  to-kebab-case = toSnakeCase' { sep = "-"; };
-  kebab-import = snakeImport' { sep = "-"; };
+  kebabify-attrs = casifyAttrs styleArgs.kebabCase;
+  to-kebab-case = toCase styleArgs.kebabCase;
+  kebab-import = caseImport styleArgs.kebabCase;
 
-  kebabify-attrs-keep-acronyms = snakifyAttrs' {
-    sep = "-";
-    keepAcronyms = true;
-  };
-  to-kebab-case-keep-acronyms = toSnakeCase' {
-    sep = "-";
-    keepAcronyms = true;
-  };
-  kebab-import-keep-acronyms = snakeImport' {
-    sep = "-";
-    keepAcronyms = true;
-  };
+  kebabify-attrs-keep-acronyms = casifyAttrs styleArgs.kebabCaseKeepAcronyms;
+  to-kebab-case-keep-acronyms = toCase styleArgs.kebabCaseKeepAcronyms;
+  kebab-import-keep-acronyms = caseImport styleArgs.kebabCaseKeepAcronyms;
 
-  COBOLIFY-ATTRS = snakifyAttrs' {
-    sep = "-";
-    scream = true;
-  };
-  TO-COBOL-CASE = toSnakeCase' {
-    sep = "-";
-    scream = true;
-  };
-  COBOL-IMPORT = snakeImport' {
-    sep = "-";
-    scream = true;
-  };
+  COBOLIFY-ATTRS = casifyAttrs styleArgs.cobolCase;
+  TO-COBOL-CASE = toCase styleArgs.cobolCase;
+  COBOL-IMPORT = caseImport styleArgs.cobolCase;
 
-  Trainify-Attrs = snakifyAttrs' {
-    sep = "-";
-    capitalize = true;
-  };
-  To-Train-Case = toSnakeCase' {
-    sep = "-";
-    capitalize = true;
-  };
-  Train-Import = snakeImport' {
-    sep = "-";
-    capitalize = true;
-  };
+  Trainify-Attrs = casifyAttrs styleArgs.trainCase;
+  To-Train-Case = toCase styleArgs.trainCase;
+  Train-Import = caseImport styleArgs.trainCase;
 
-  Trainify-Attrs-Keep-Acronyms = snakifyAttrs' {
-    sep = "-";
-    capitalize = true;
-    keepAcronyms = true;
-  };
-  To-Train-Case-Keep-Acronyms = toSnakeCase' {
-    sep = "-";
-    capitalize = true;
-    keepAcronyms = true;
-  };
-  Train-Import-Keep-Acronyms = snakeImport' {
-    sep = "-";
-    capitalize = true;
-    keepAcronyms = true;
-  };
+  Trainify-Attrs-Keep-Acronyms = casifyAttrs styleArgs.trainCaseKeepAcronyms;
+  To-Train-Case-Keep-Acronyms = toCase styleArgs.trainCaseKeepAcronyms;
+  Train-Import-Keep-Acronyms = caseImport styleArgs.trainCaseKeepAcronyms;
 
-  flatifyattrs = snakifyAttrs' { sep = ""; };
-  toflatcase = toSnakeCase' { sep = ""; };
-  flatimport = snakeImport' { sep = ""; };
+  flatifyattrs = casifyAttrs styleArgs.flatCase;
+  toflatcase = toCase styleArgs.flatCase;
+  flatimport = caseImport styleArgs.flatCase;
 
-  flatifyattrskeepacronyms = snakifyAttrs' {
-    sep = "";
-    keepAcronyms = true;
-  };
-  toflatcasekeepacronyms = toSnakeCase' {
-    sep = "";
-    keepAcronyms = true;
-  };
-  flatimportkeepacronyms = snakeImport' {
-    sep = "";
-    keepAcronyms = true;
-  };
+  flatifyattrskeepacronyms = casifyAttrs styleArgs.flatCaseKeepAcronyms;
+  toflatcasekeepacronyms = toCase styleArgs.flatCaseKeepAcronyms;
+  flatimportkeepacronyms = caseImport styleArgs.flatCaseKeepAcronyms;
 
-  UPPERFLATIFYATTRS = snakifyAttrs' {
-    sep = "";
-    scream = true;
-  };
-  TOUPPERFLATCASE = toSnakeCase' {
-    sep = "";
-    scream = true;
-  };
-  UPPERFLATIMPORT = snakeImport' {
-    sep = "";
-    scream = true;
-  };
+  UPPERFLATIFYATTRS = casifyAttrs styleArgs.upperFlatCase;
+  TOUPPERFLATCASE = toCase styleArgs.upperFlatCase;
+  UPPERFLATIMPORT = caseImport styleArgs.upperFlatCase;
 }
