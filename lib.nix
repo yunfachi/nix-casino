@@ -63,7 +63,8 @@ let
   toSnakeCase' =
     {
       scream ? false,
-    }:
+      ...
+    }@args:
     string:
     let
       applySplit =
@@ -83,7 +84,8 @@ let
   snakifyAttrs' =
     {
       scream ? false,
-    }:
+      ...
+    }@args:
     {
       target,
       keep_original ? true,
@@ -114,7 +116,7 @@ let
 
             renamed = builtins.listToAttrs (
               builtins.map (name: {
-                name = toSnakeCase' { inherit scream; } name;
+                name = toSnakeCase' args name;
                 value = updated.${name};
               }) names
             );
@@ -146,9 +148,10 @@ let
   snakeImport' =
     {
       scream ? false,
-    }:
+      ...
+    }@args:
     let
-      snakeBuiltins = snakifyAttrs' { inherit scream; } {
+      snakeBuiltins = snakifyAttrs' args {
         target = builtins;
         depth = 0;
         skip = [ ];
@@ -160,7 +163,7 @@ let
           if builtins.hasAttr name builtins then
             [
               {
-                name = toSnakeCase' { inherit scream; } name;
+                name = toSnakeCase' args name;
                 value = builtins.getAttr name builtins;
               }
             ]
@@ -169,33 +172,43 @@ let
         ) globalBuiltins
       );
 
-      scopedImport = extraScope: builtins.scopedImport (scope // extraScope);
-      import = builtins.scopedImport scope;
+      mkScope =
+        currentExtra:
+        let
+          baseImports = {
+            scopedImport =
+              extraScope:
+              let
+                snakifiedExtra = snakifyAttrs' args { target = extraScope; };
+              in
+              builtins.scopedImport (mkScope (currentExtra // snakifiedExtra));
 
-      imports =
-        (
-          if scream then
-            {
-              IMPORT = import;
-              SCOPED_IMPORT = scopedImport;
+            import = builtins.scopedImport scope;
+          };
+
+          imports = snakifyAttrs' args {
+            target = baseImports;
+            depth = 1;
+            skip = [ ];
+          };
+
+          builtin =
+            snakeBuiltins
+            // imports
+            // {
+              builtins = builtin;
             }
-          else
-            {
-              scoped_import = scopedImport;
-            }
-        )
-        // {
-          inherit scopedImport import;
-        };
+            // (if scream then { BUILTINS = builtin; } else { });
 
-      builtin = snakeBuiltins // imports;
-      subscope = (if scream then { BUILTINS = builtin; } else { }) // {
-        builtins = builtin;
-      };
+          subscope = (if scream then { BUILTINS = builtin; } else { }) // {
+            builtins = builtin;
+          };
 
-      scope = extraGlobals // imports // subscope;
+          scope = extraGlobals // imports // subscope // currentExtra;
+        in
+        scope;
     in
-    scopedImport scope;
+    builtins.scopedImport (mkScope { });
 in
 {
   inherit snakifyAttrs' toSnakeCase' snakeImport';
