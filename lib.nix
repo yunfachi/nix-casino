@@ -63,27 +63,74 @@ let
   toSnakeCase' =
     {
       scream ? false,
+      keepAcronyms ? false,
+      sep ? "_",
       ...
-    }@args:
+    }:
     string:
     let
-      applySplit =
-        regex: input:
-        builtins.concatStringsSep "" (
-          builtins.map (part: if builtins.isString part then part else builtins.concatStringsSep "_" part) (
-            builtins.split regex input
-          )
-        );
+      transformPart =
+        part:
+        if scream then
+          toUpper part
+        else if keepAcronyms && builtins.match "[A-Z]{2,}.*" part != null then
+          part
+        else
+          toLower part;
 
-      step1 = applySplit "([A-Z]+)([A-Z][a-rt-z]|[A-Z]s[a-z])" string;
-      step2 = applySplit "([a-z0-9])([A-Z])" step1;
-      func = if scream then toUpper else toLower;
+      applySplit =
+        regex: parts:
+        builtins.concatMap (
+          part:
+          if builtins.isList part then
+            [ part ]
+          else
+            builtins.concatMap (
+              subPart:
+              if builtins.isList subPart then
+                [
+                  (builtins.elemAt subPart 0)
+                  [ sep ]
+                  (builtins.elemAt subPart 1)
+                ]
+              else if subPart == "" then
+                [ ]
+              else
+                [ subPart ]
+            ) (builtins.split regex part)
+        ) parts;
+
+      mergeAdjacentStrings =
+        parts:
+        builtins.foldl' (
+          acc: part:
+          if
+            builtins.isList part
+            || acc == [ ]
+            || builtins.isList (builtins.elemAt acc (builtins.length acc - 1))
+          then
+            acc ++ [ part ]
+          else
+            let
+              lastIdx = builtins.length acc - 1;
+              init = builtins.genList (i: builtins.elemAt acc i) lastIdx;
+              last = builtins.elemAt acc lastIdx;
+            in
+            init ++ [ (last + part) ]
+        ) [ ] parts;
+
+      step1 = mergeAdjacentStrings (applySplit "([A-Z]+)([A-Z][a-rt-z]|[A-Z]s[a-z])" [ string ]);
+      step2 = mergeAdjacentStrings (applySplit "([a-z0-9])([A-Z])" step1);
     in
-    func step2;
+    builtins.concatStringsSep "" (
+      builtins.map (part: if builtins.isList part then builtins.head part else transformPart part) step2
+    );
 
   snakifyAttrs' =
     {
       scream ? false,
+      keepAcronyms ? false,
+      sep ? "_",
       ...
     }@args:
     {
@@ -148,6 +195,8 @@ let
   snakeImport' =
     {
       scream ? false,
+      keepAcronyms ? false,
+      sep ? "_",
       ...
     }@args:
     let
@@ -213,11 +262,62 @@ in
 {
   inherit snakifyAttrs' toSnakeCase' snakeImport';
 
-  snakify_attrs = snakifyAttrs' { scream = false; };
-  to_snake_case = toSnakeCase' { scream = false; };
-  snake_import = snakeImport' { scream = false; };
+  snakify_attrs = snakifyAttrs' { };
+  to_snake_case = toSnakeCase' { };
+  snake_import = snakeImport' { };
+
+  snakify_attrs_keep_acronyms = snakifyAttrs' { keepAcronyms = true; };
+  to_snake_case_keep_acronyms = toSnakeCase' { keepAcronyms = true; };
+  snake_import_keep_acronyms = snakeImport' { keepAcronyms = true; };
 
   SCREAMING_SNAKIFY_ATTRS = snakifyAttrs' { scream = true; };
   TO_SCREAMING_SNAKE_CASE = toSnakeCase' { scream = true; };
   SCREAMING_SNAKE_IMPORT = snakeImport' { scream = true; };
+
+  kebabify-attrs = snakifyAttrs' { sep = "-"; };
+  to-kebab-case = toSnakeCase' { sep = "-"; };
+  kebab-import = snakeImport' { sep = "-"; };
+
+  kebabify-attrs-keep-acronyms = snakifyAttrs' {
+    sep = "-";
+    keepAcronyms = true;
+  };
+  to-kebab-case-keep-acronyms = toSnakeCase' {
+    sep = "-";
+    keepAcronyms = true;
+  };
+  kebab-import-keep-acronyms = snakeImport' {
+    sep = "-";
+    keepAcronyms = true;
+  };
+
+  flatifyattrs = snakifyAttrs' { sep = ""; };
+  toflatcase = toSnakeCase' { sep = ""; };
+  flatimport = snakeImport' { sep = ""; };
+
+  flatifyattrskeepacronyms = snakifyAttrs' {
+    sep = "";
+    keepAcronyms = true;
+  };
+  toflatcasekeepacronyms = toSnakeCase' {
+    sep = "";
+    keepAcronyms = true;
+  };
+  flatimportkeepacronyms = snakeImport' {
+    sep = "";
+    keepAcronyms = true;
+  };
+
+  UPPERFLATIFYATTRS = snakifyAttrs' {
+    sep = "";
+    scream = true;
+  };
+  TOUPPERFLATCASE = toSnakeCase' {
+    sep = "";
+    scream = true;
+  };
+  UPPERFLATIMPORT = snakeImport' {
+    sep = "";
+    scream = true;
+  };
 }

@@ -69,7 +69,211 @@ in
 }</code></pre></td>
 </tr>
 </table>
+</details>
 
+<details>
+<summary>snake_case_keep_acronyms (<code>to_snake_case_keep_acronyms</code>, <code>snakify_attrs_keep_acronyms</code>, <code>snake_import_keep_acronyms</code>)</summary>
+
+<table>
+<tr><th>before</th><th>after</th></tr>
+<tr>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dirOf path;
+  files = builtins.readDir dir;
+  names = lib.attrNames files;
+in
+{
+  file = baseNameOf path;
+  json = builtins.toJSON names;
+  str = builtins.toFile "p" (toString dir);
+}</code></pre></td>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dir_of path;
+  files = builtins.read_dir dir;
+  names = lib.attr_names files;
+in
+{
+  file = base_name_of path;
+  json = builtins.to_JSON names;
+  str = builtins.to_file "p" (to_string dir);
+}</code></pre></td>
+</tr>
+</table>
+</details>
+
+<details>
+<summary>kebab-case (<code>to-kebab-case</code>, <code>kebabify-attrs</code>, <code>kebab-import</code>)</summary>
+
+<table>
+<tr><th>before</th><th>after</th></tr>
+<tr>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dirOf path;
+  files = builtins.readDir dir;
+  names = lib.attrNames files;
+in
+{
+  file = baseNameOf path;
+  json = builtins.toJSON names;
+  str = builtins.toFile "p" (toString dir);
+}</code></pre></td>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dir-of path;
+  files = builtins.read-dir dir;
+  names = lib.attr-names files;
+in
+{
+  file = base-name-of path;
+  json = builtins.to-json names;
+  str = builtins.to-file "p" (to-string dir);
+}</code></pre></td>
+</tr>
+</table>
+</details>
+
+<details>
+<summary>kebab-case-keep-acronyms (<code>to-kebab-case-keep-acronyms</code>, <code>kebabify-attrs-keep-acronyms</code>, <code>kebab-import-keep-acronyms</code>)</summary>
+
+<table>
+<tr><th>before</th><th>after</th></tr>
+<tr>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dirOf path;
+  files = builtins.readDir dir;
+  names = lib.attrNames files;
+in
+{
+  file = baseNameOf path;
+  json = builtins.toJSON names;
+  str = builtins.toFile "p" (toString dir);
+}</code></pre></td>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dir-of path;
+  files = builtins.read-dir dir;
+  names = lib.attr-names files;
+in
+{
+  file = base-name-of path;
+  json = builtins.to-JSON names;
+  str = builtins.to-file "p" (to-string dir);
+}</code></pre></td>
+</tr>
+</table>
+</details>
+
+<details>
+<summary>flatcase (<code>toflatcase</code>, <code>flatifyattrs</code>, <code>flatimport</code>)</summary>
+
+<table>
+<tr><th>before</th><th>after</th></tr>
+<tr>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dirOf path;
+  files = builtins.readDir dir;
+  names = lib.attrNames files;
+in
+{
+  file = baseNameOf path;
+  json = builtins.toJSON names;
+  str = builtins.toFile "p" (toString dir);
+}</code></pre></td>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dirof path;
+  files = builtins.readdir dir;
+  names = lib.attrnames files;
+in
+{
+  file = basenameof path;
+  json = builtins.tojson names;
+  str = builtins.tofile "p" (tostring dir);
+}</code></pre></td>
+</tr>
+</table>
+</details>
+
+<details>
+<summary>flatcasekeepacronyms (<code>toflatcasekeepacronyms</code>, <code>flatifyattrskeepacronyms</code>, <code>flatimportkeepacronyms</code>)</summary>
+
+<table>
+<tr><th>before</th><th>after</th></tr>
+<tr>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dirOf path;
+  files = builtins.readDir dir;
+  names = lib.attrNames files;
+in
+{
+  file = baseNameOf path;
+  json = builtins.toJSON names;
+  str = builtins.toFile "p" (toString dir);
+}</code></pre></td>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dirof path;
+  files = builtins.readdir dir;
+  names = lib.attrnames files;
+in
+{
+  file = basenameof path;
+  json = builtins.toJSON names;
+  str = builtins.tofile "p" (tostring dir);
+}</code></pre></td>
+</tr>
+</table>
+</details>
+
+<details>
+<summary>UPPERFLATCASE (<code>TOUPPERFLATCASE</code>, <code>UPPERFLATIFYATTRS</code>, <code>UPPERFLATIMPORT</code>)</summary>
+
+<table>
+<tr><th>before</th><th>after</th></tr>
+<tr>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dirOf path;
+  files = builtins.readDir dir;
+  names = lib.attrNames files;
+in
+{
+  file = baseNameOf path;
+  json = builtins.toJSON names;
+  str = builtins.toFile "p" (toString dir);
+}</code></pre></td>
+<td><pre lang="nix"><code># _module.args.LIB = lib;
+{ LIB }:
+let
+  PATH = ./flake.nix;
+  DIR = DIROF PATH;
+  FILES = BUILTINS.READDIR DIR;
+  NAMES = LIB.ATTRNAMES FILES;
+in
+{
+  FILE = BASENAMEOF PATH;
+  JSON = BUILTINS.TOJSON NAMES;
+  STR = BUILTINS.TOFILE "p" (TOSTRING DIR);
+}</code></pre></td>
+</tr>
+</table>
 </details>
 
 ## Usage
@@ -218,4 +422,10 @@ The following functions provide identical behavior for other naming conventions:
 
 | Case Style | `to_snake_case` | `snakify_attrs` | `snake_import` |
 | :--- | :--- | :--- | :--- |
+| `snake_case` (keep acronyms) | `to_snake_case_keep_acronyms` | `snakify_attrs_keep_acronyms` | `snake_import_keep_acronyms` |
 | `SCREAMING_SNAKE_CASE` | `TO_SCREAMING_SNAKE_CASE` | `SCREAMING_SNAKIFY_ATTRS` | `SCREAMING_SNAKE_IMPORT` |
+| `kebab-case` | `to-kebab-case` | `kebabify-attrs` | `kebab-import` |
+| `kebab-case` (keep acronyms) | `to-kebab-case-keep-acronyms` | `kebabify-attrs-keep-acronyms` | `kebab-import-keep-acronyms` |
+| `flatcase` | `toflatcase` | `flatifyattrs` | `flatimport` |
+| `flatcase` (keep acronyms) | `toflatcasekeepacronyms` | `flatifyattrskeepacronyms` | `flatimportkeepacronyms` |
+| `UPPERFLATCASE` | `TOUPPERFLATCASE` | `UPPERFLATIFYATTRS` | `UPPERFLATIMPORT` |
