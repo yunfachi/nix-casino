@@ -60,10 +60,21 @@ let
   toLower = builtins.replaceStrings upperChars lowerChars;
   toUpper = builtins.replaceStrings lowerChars upperChars;
 
+  toCapitalize =
+    part:
+    let
+      len = builtins.stringLength part;
+    in
+    if len == 0 then
+      ""
+    else
+      toUpper (builtins.substring 0 1 part) + toLower (builtins.substring 1 (len - 1) part);
+
   toSnakeCase' =
     {
       scream ? false,
       keepAcronyms ? false,
+      capitalize ? false,
       sep ? "_",
       ...
     }:
@@ -75,6 +86,8 @@ let
           toUpper part
         else if keepAcronyms && builtins.match "[A-Z]{2,}.*" part != null then
           part
+        else if capitalize then
+          toCapitalize part
         else
           toLower part;
 
@@ -130,6 +143,7 @@ let
     {
       scream ? false,
       keepAcronyms ? false,
+      capitalize ? false,
       sep ? "_",
       ...
     }@args:
@@ -196,6 +210,7 @@ let
     {
       scream ? false,
       keepAcronyms ? false,
+      capitalize ? false,
       sep ? "_",
       ...
     }@args:
@@ -270,6 +285,35 @@ in
   to_snake_case_keep_acronyms = toSnakeCase' { keepAcronyms = true; };
   snake_import_keep_acronyms = snakeImport' { keepAcronyms = true; };
 
+  PascalifyAttrs = snakifyAttrs' {
+    sep = "";
+    capitalize = true;
+  };
+  ToPascalCase = toSnakeCase' {
+    sep = "";
+    capitalize = true;
+  };
+  PascalImport = snakeImport' {
+    sep = "";
+    capitalize = true;
+  };
+
+  PascalifyAttrsKeepAcronyms = snakifyAttrs' {
+    sep = "";
+    capitalize = true;
+    keepAcronyms = true;
+  };
+  ToPascalCaseKeepAcronyms = toSnakeCase' {
+    sep = "";
+    capitalize = true;
+    keepAcronyms = true;
+  };
+  PascalImportKeepAcronyms = snakeImport' {
+    sep = "";
+    capitalize = true;
+    keepAcronyms = true;
+  };
+
   SCREAMING_SNAKIFY_ATTRS = snakifyAttrs' { scream = true; };
   TO_SCREAMING_SNAKE_CASE = toSnakeCase' { scream = true; };
   SCREAMING_SNAKE_IMPORT = snakeImport' { scream = true; };
@@ -288,6 +332,48 @@ in
   };
   kebab-import-keep-acronyms = snakeImport' {
     sep = "-";
+    keepAcronyms = true;
+  };
+
+  COBOLIFY-ATTRS = snakifyAttrs' {
+    sep = "-";
+    scream = true;
+  };
+  TO-COBOL-CASE = toSnakeCase' {
+    sep = "-";
+    scream = true;
+  };
+  COBOL-IMPORT = snakeImport' {
+    sep = "-";
+    scream = true;
+  };
+
+  Trainify-Attrs = snakifyAttrs' {
+    sep = "-";
+    capitalize = true;
+  };
+  To-Train-Case = toSnakeCase' {
+    sep = "-";
+    capitalize = true;
+  };
+  Train-Import = snakeImport' {
+    sep = "-";
+    capitalize = true;
+  };
+
+  Trainify-Attrs-Keep-Acronyms = snakifyAttrs' {
+    sep = "-";
+    capitalize = true;
+    keepAcronyms = true;
+  };
+  To-Train-Case-Keep-Acronyms = toSnakeCase' {
+    sep = "-";
+    capitalize = true;
+    keepAcronyms = true;
+  };
+  Train-Import-Keep-Acronyms = snakeImport' {
+    sep = "-";
+    capitalize = true;
     keepAcronyms = true;
   };
 
