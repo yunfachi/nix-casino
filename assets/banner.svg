@@ -16,15 +16,13 @@
       <path d="M 17 12 Q 150 -28 283 12 L 283 98 Q 150 138 17 98 Z" fill="url(#slot-barrel-fade)" filter="url(#slot-soft-edge)" />
     </mask>
 
-    <filter id="slot-motion-blur" filterUnits="userSpaceOnUse" x="-10" y="-10" width="320" height="130">
-      <feGaussianBlur stdDeviation="0 0">
-        <animate attributeName="stdDeviation" values="0 0;0 0;0 2;0 1.4;0 0.6;0 0.15;0 0;0 0" keyTimes="0;0.03;0.06;0.2;0.35;0.5;0.56;1" dur="5s" repeatCount="indefinite" />
-      </feGaussianBlur>
-    </filter>
-
     <style>
       .slot-reel {
         animation: slot-spin 5s infinite;
+      }
+
+      .slot-motion {
+        animation: slot-blur 5s infinite;
       }
 
       @keyframes slot-spin {
@@ -41,9 +39,17 @@
         }
       }
 
+      @keyframes slot-blur {
+        0%, 4% { filter: blur(0px); }
+        7% { filter: blur(1px); }
+        12% { filter: blur(0.9px); }
+        18% { filter: blur(0.55px); }
+        25%, 100% { filter: blur(0px); }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         .slot-reel { animation: none; }
-        .slot-motion { filter: none; }
+        .slot-motion { animation: none; filter: none; }
       }
     </style>
 
@@ -76,7 +82,7 @@
   </defs>
 
   <g transform="translate(88 0)" mask="url(#slot-drum-mask)">
-    <g class="slot-motion" filter="url(#slot-motion-blur)">
+    <g class="slot-motion">
       <g class="slot-reel">
         <use xlink:href="#slot-strip" y="-480" />
         <use xlink:href="#slot-strip" y="0" />
