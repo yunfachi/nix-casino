@@ -274,17 +274,26 @@ let
     if depth <= 0 then goUnlimited "" target else goLimited depth "" target;
 
   globalBuiltins = [
+    "abort"
     "baseNameOf"
+    "break"
+    "derivation"
     "derivationStrict"
     "dirOf"
+    "false"
     "fetchGit"
     "fetchMercurial"
     "fetchTarball"
+    "fetchTree"
     "fromTOML"
     "isNull"
+    "map"
+    "null"
+    "placeholder"
     "removeAttrs"
-    "scopedImport"
+    "throw"
     "toString"
+    "true"
   ];
 
   caseImport =
@@ -337,15 +346,17 @@ let
             skip = [ ];
           };
 
+          casedBuiltins = toCase args "builtins";
+
           builtin =
             caseBuiltins
             // imports
             // {
               builtins = builtin;
             }
-            // (if scream then { BUILTINS = builtin; } else { });
+            // (if casedBuiltins == "builtins" then { } else { ${casedBuiltins} = builtin; });
 
-          subscope = (if scream then { BUILTINS = builtin; } else { }) // {
+          subscope = (if casedBuiltins == "builtins" then { } else { ${casedBuiltins} = builtin; }) // {
             builtins = builtin;
           };
 
