@@ -1,10 +1,20 @@
-<h1>
-  nix_snake_case
-  <img src="./assets/button_0_nixos_certified.png" alt="0% NixOS Certified" width="88" height="31" align="right">
-  <img src="./assets/button_eelco_hates_this.png" alt="Eelco HATES this (I hope so)" width="88" height="31" align="right">
-</h1>
+<div align="center">
 
-Have you ever wanted to use `snake_case` in Nix? No? Neither do I. Anyway, here it is.
+<img src="./assets/banner.svg" alt="nix-casino" width="476">
+
+<hr />
+
+**C**ase **A**liases for **S**tandard **I**nternals & **N**ix **O**perations<br>
+*as well as*<br>
+*«**C**ode **A**gainst **S**yntax **I**mperialism & **N**aming **O**ppression»*
+
+<hr />
+
+</div>
+
+> Have you ever wanted to use snake_case in Nix? No? Neither do I. Anyway, here it is.
+
+Here is an example for snake_case:
 
 <table>
 <tr><th>before</th><th>after</th></tr>
@@ -37,112 +47,7 @@ in
 </table>
 
 <details>
-<summary>PascalCase (<code>ToPascalCase</code>, <code>PascalifyAttrs</code>, <code>PascalImport</code>)</summary>
-
-<table>
-<tr><th>before</th><th>after</th></tr>
-<tr>
-<td><pre lang="nix"><code>{ lib }:
-let
-  path = ./flake.nix;
-  dir = dirOf path;
-  files = builtins.readDir dir;
-  names = lib.attrNames files;
-in
-{
-  file = baseNameOf path;
-  json = builtins.toJSON names;
-  str = builtins.toFile "p" (toString dir);
-}</code></pre></td>
-<td><pre lang="nix"><code># _module.args.Lib = lib;
-{ Lib }:
-let
-  Path = ./flake.nix;
-  Dir = DirOf Path;
-  Files = builtins.ReadDir Dir;
-  Names = Lib.AttrNames Files;
-in
-{
-  File = BaseNameOf Path;
-  Json = builtins.ToJson Names;
-  Str = builtins.ToFile "p" (ToString Dir);
-}</code></pre></td>
-</tr>
-</table>
-</details>
-
-<details>
-<summary>PascalCase-keep-acronyms (<code>ToPascalCaseKeepAcronyms</code>, <code>PascalifyAttrsKeepAcronyms</code>, <code>PascalImportKeepAcronyms</code>)</summary>
-
-<table>
-<tr><th>before</th><th>after</th></tr>
-<tr>
-<td><pre lang="nix"><code>{ lib }:
-let
-  path = ./flake.nix;
-  dir = dirOf path;
-  files = builtins.readDir dir;
-  names = lib.attrNames files;
-in
-{
-  file = baseNameOf path;
-  json = builtins.toJSON names;
-  str = builtins.toFile "p" (toString dir);
-}</code></pre></td>
-<td><pre lang="nix"><code># _module.args.Lib = lib;
-{ Lib }:
-let
-  Path = ./flake.nix;
-  Dir = DirOf Path;
-  Files = builtins.ReadDir Dir;
-  Names = Lib.AttrNames Files;
-in
-{
-  File = BaseNameOf Path;
-  Json = builtins.ToJSON Names;
-  Str = builtins.ToFile "p" (ToString Dir);
-}</code></pre></td>
-</tr>
-</table>
-</details>
-
-<details>
-<summary>SCREAMING_SNAKE_CASE (<code>TO_SCREAMING_SNAKE_CASE</code>, <code>SCREAMING_SNAKIFY_ATTRS</code>, <code>SCREAMING_SNAKE_IMPORT</code>)</summary>
-
-<table>
-<tr><th>before</th><th>after</th></tr>
-<tr>
-<td><pre lang="nix"><code>{ lib }:
-let
-  path = ./flake.nix;
-  dir = dirOf path;
-  files = builtins.readDir dir;
-  names = lib.attrNames files;
-in
-{
-  file = baseNameOf path;
-  json = builtins.toJSON names;
-  str = builtins.toFile "p" (toString dir);
-}</code></pre></td>
-<td><pre lang="nix"><code># _module.args.LIB = lib;
-{ LIB }:
-let
-  PATH = ./flake.nix;
-  DIR = DIR_OF PATH;
-  FILES = BUILTINS.READ_DIR DIR;
-  NAMES = LIB.ATTR_NAMES FILES;
-in
-{
-  FILE = BASE_NAME_OF PATH;
-  JSON = BUILTINS.TO_JSON NAMES;
-  STR = BUILTINS.TO_FILE "p" (TO_STRING DIR);
-}</code></pre></td>
-</tr>
-</table>
-</details>
-
-<details>
-<summary>snake_case_keep_acronyms (<code>to_snake_case_keep_acronyms</code>, <code>snakify_attrs_keep_acronyms</code>, <code>snake_import_keep_acronyms</code>)</summary>
+<summary>snake_case (keep acronyms)</summary>
 
 <table>
 <tr><th>before</th><th>after</th></tr>
@@ -176,7 +81,7 @@ in
 </details>
 
 <details>
-<summary>kebab-case (<code>to-kebab-case</code>, <code>kebabify-attrs</code>, <code>kebab-import</code>)</summary>
+<summary>kebab-case</summary>
 
 <table>
 <tr><th>before</th><th>after</th></tr>
@@ -210,7 +115,7 @@ in
 </details>
 
 <details>
-<summary>kebab-case-keep-acronyms (<code>to-kebab-case-keep-acronyms</code>, <code>kebabify-attrs-keep-acronyms</code>, <code>kebab-import-keep-acronyms</code>)</summary>
+<summary>kebab-case (keep acronyms)</summary>
 
 <table>
 <tr><th>before</th><th>after</th></tr>
@@ -244,7 +149,7 @@ in
 </details>
 
 <details>
-<summary>COBOL-CASE (<code>TO-COBOL-CASE</code>, <code>COBOLIFY-ATTRS</code>, <code>COBOL-IMPORT</code>)</summary>
+<summary>SCREAMING_SNAKE_CASE</summary>
 
 <table>
 <tr><th>before</th><th>after</th></tr>
@@ -264,22 +169,22 @@ in
 <td><pre lang="nix"><code># _module.args.LIB = lib;
 { LIB }:
 let
-  PATH = ./flake.nix;
-  DIR = DIR-OF PATH;
-  FILES = BUILTINS.READ-DIR DIR;
-  NAMES = LIB.ATTR-NAMES FILES;
+  path = ./flake.nix;
+  dir = DIR_OF path;
+  files = BUILTINS.READ_DIR dir;
+  names = LIB.ATTR_NAMES files;
 in
 {
-  FILE = BASE-NAME-OF PATH;
-  JSON = BUILTINS.TO-JSON NAMES;
-  STR = BUILTINS.TO-FILE "p" (TO-STRING DIR);
+  file = BASE_NAME_OF path;
+  json = BUILTINS.TO_JSON names;
+  str = BUILTINS.TO_FILE "p" (TO_STRING dir);
 }</code></pre></td>
 </tr>
 </table>
 </details>
 
 <details>
-<summary>Train-Case (<code>To-Train-Case</code>, <code>Trainify-Attrs</code>, <code>Train-Import</code>)</summary>
+<summary>PascalCase</summary>
 
 <table>
 <tr><th>before</th><th>after</th></tr>
@@ -299,22 +204,22 @@ in
 <td><pre lang="nix"><code># _module.args.Lib = lib;
 { Lib }:
 let
-  Path = ./flake.nix;
-  Dir = Dir-Of Path;
-  Files = builtins.Read-Dir Dir;
-  Names = Lib.Attr-Names Files;
+  path = ./flake.nix;
+  dir = DirOf path;
+  files = Builtins.ReadDir dir;
+  names = Lib.AttrNames files;
 in
 {
-  File = Base-Name-Of Path;
-  Json = builtins.To-Json Names;
-  Str = builtins.To-File "p" (To-String Dir);
+  file = BaseNameOf path;
+  json = Builtins.ToJson names;
+  str = Builtins.ToFile "p" (ToString dir);
 }</code></pre></td>
 </tr>
 </table>
 </details>
 
 <details>
-<summary>Train-Case-keep-acronyms (<code>To-Train-Case-Keep-Acronyms</code>, <code>Trainify-Attrs-Keep-Acronyms</code>, <code>Train-Import-Keep-Acronyms</code>)</summary>
+<summary>PascalCase (keep acronyms)</summary>
 
 <table>
 <tr><th>before</th><th>after</th></tr>
@@ -334,22 +239,127 @@ in
 <td><pre lang="nix"><code># _module.args.Lib = lib;
 { Lib }:
 let
-  Path = ./flake.nix;
-  Dir = Dir-Of Path;
-  Files = builtins.Read-Dir Dir;
-  Names = Lib.Attr-Names Files;
+  path = ./flake.nix;
+  dir = DirOf path;
+  files = Builtins.ReadDir dir;
+  names = Lib.AttrNames files;
 in
 {
-  File = Base-Name-Of Path;
-  Json = builtins.To-JSON Names;
-  Str = builtins.To-File "p" (To-String Dir);
+  file = BaseNameOf path;
+  json = Builtins.ToJSON names;
+  str = Builtins.ToFile "p" (ToString dir);
 }</code></pre></td>
 </tr>
 </table>
 </details>
 
 <details>
-<summary>flatcase (<code>toflatcase</code>, <code>flatifyattrs</code>, <code>flatimport</code>)</summary>
+<summary>Train-Case</summary>
+
+<table>
+<tr><th>before</th><th>after</th></tr>
+<tr>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dirOf path;
+  files = builtins.readDir dir;
+  names = lib.attrNames files;
+in
+{
+  file = baseNameOf path;
+  json = builtins.toJSON names;
+  str = builtins.toFile "p" (toString dir);
+}</code></pre></td>
+<td><pre lang="nix"><code># _module.args.Lib = lib;
+{ Lib }:
+let
+  path = ./flake.nix;
+  dir = Dir-Of path;
+  files = Builtins.Read-Dir dir;
+  names = Lib.Attr-Names files;
+in
+{
+  file = Base-Name-Of path;
+  json = Builtins.To-Json names;
+  str = Builtins.To-File "p" (To-String dir);
+}</code></pre></td>
+</tr>
+</table>
+</details>
+
+<details>
+<summary>Train-Case (keep acronyms)</summary>
+
+<table>
+<tr><th>before</th><th>after</th></tr>
+<tr>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dirOf path;
+  files = builtins.readDir dir;
+  names = lib.attrNames files;
+in
+{
+  file = baseNameOf path;
+  json = builtins.toJSON names;
+  str = builtins.toFile "p" (toString dir);
+}</code></pre></td>
+<td><pre lang="nix"><code># _module.args.Lib = lib;
+{ Lib }:
+let
+  path = ./flake.nix;
+  dir = Dir-Of path;
+  files = Builtins.Read-Dir dir;
+  names = Lib.Attr-Names files;
+in
+{
+  file = Base-Name-Of path;
+  json = Builtins.To-JSON names;
+  str = Builtins.To-File "p" (To-String dir);
+}</code></pre></td>
+</tr>
+</table>
+</details>
+
+<details>
+<summary>COBOL-CASE</summary>
+
+<table>
+<tr><th>before</th><th>after</th></tr>
+<tr>
+<td><pre lang="nix"><code>{ lib }:
+let
+  path = ./flake.nix;
+  dir = dirOf path;
+  files = builtins.readDir dir;
+  names = lib.attrNames files;
+in
+{
+  file = baseNameOf path;
+  json = builtins.toJSON names;
+  str = builtins.toFile "p" (toString dir);
+}</code></pre></td>
+<td><pre lang="nix"><code># _module.args.LIB = lib;
+{ LIB }:
+let
+  path = ./flake.nix;
+  dir = DIR-OF path;
+  files = BUILTINS.READ-DIR dir;
+  names = LIB.ATTR-NAMES files;
+in
+{
+  file = BASE-NAME-OF path;
+  json = BUILTINS.TO-JSON names;
+  str = BUILTINS.TO-FILE "p" (TO-STRING dir);
+}</code></pre></td>
+</tr>
+</table>
+</details>
+
+<details>
+<summary>flatcase</summary>
 
 <table>
 <tr><th>before</th><th>after</th></tr>
@@ -383,7 +393,7 @@ in
 </details>
 
 <details>
-<summary>flatcasekeepacronyms (<code>toflatcasekeepacronyms</code>, <code>flatifyattrskeepacronyms</code>, <code>flatimportkeepacronyms</code>)</summary>
+<summary>flatcase (keep acronyms)</summary>
 
 <table>
 <tr><th>before</th><th>after</th></tr>
@@ -417,7 +427,7 @@ in
 </details>
 
 <details>
-<summary>UPPERFLATCASE (<code>TOUPPERFLATCASE</code>, <code>UPPERFLATIFYATTRS</code>, <code>UPPERFLATIMPORT</code>)</summary>
+<summary>UPPERFLATCASE</summary>
 
 <table>
 <tr><th>before</th><th>after</th></tr>
@@ -437,15 +447,15 @@ in
 <td><pre lang="nix"><code># _module.args.LIB = lib;
 { LIB }:
 let
-  PATH = ./flake.nix;
-  DIR = DIROF PATH;
-  FILES = BUILTINS.READDIR DIR;
-  NAMES = LIB.ATTRNAMES FILES;
+  path = ./flake.nix;
+  dir = DIROF path;
+  files = BUILTINS.READDIR dir;
+  names = LIB.ATTRNAMES files;
 in
 {
-  FILE = BASENAMEOF PATH;
-  JSON = BUILTINS.TOJSON NAMES;
-  STR = BUILTINS.TOFILE "p" (TOSTRING DIR);
+  file = BASENAMEOF path;
+  json = BUILTINS.TOJSON names;
+  str = BUILTINS.TOFILE "p" (TOSTRING dir);
 }</code></pre></td>
 </tr>
 </table>
@@ -457,11 +467,13 @@ Add the library to your flake inputs:
 
 ```nix
 {
-  inputs.nix_snake_case.url = "github:yunfachi/nix_snake_case";
+  inputs.nix-casino.url = "github:yunfachi/nix-casino";
 }
 ```
 
 There are basic usage examples in [`./templates`](./templates).
+
+The examples below use `snake_case`. Replace the style functions with any convention from the [naming table](#naming-conventions).
 
 ### Extend `nixpkgs.lib`
 
@@ -474,7 +486,7 @@ Extend `nixpkgs.lib` before using it. The original names are kept by default.
       inputs = inputs' // {
         nixpkgs = inputs'.nixpkgs // {
           lib = inputs'.nixpkgs.lib.extend (_: prev:
-            inputs'.nix_snake_case.lib.snakify_attrs {
+            inputs'.nix-casino.lib.snakify_attrs {
               target = prev;
             }
           );
@@ -484,7 +496,7 @@ Extend `nixpkgs.lib` before using it. The original names are kept by default.
     {
       nixosConfigurations.my-machine = inputs.nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
-        modules = map inputs.nix_snake_case.lib.snake_import [
+        modules = map inputs.nix-casino.lib.snake_import [
           ./configuration.nix
           ./hardware-configuration.nix
         ];
@@ -506,7 +518,7 @@ For flake-parts, extend `inputs.nixpkgs.lib` before passing `inputs` to `mkFlake
       inputs = inputs' // {
         nixpkgs = inputs'.nixpkgs // {
           lib = inputs'.nixpkgs.lib.extend (_: prev:
-            inputs'.nix_snake_case.lib.snakify_attrs {
+            inputs'.nix-casino.lib.snakify_attrs {
               target = prev;
             }
           );
@@ -520,7 +532,7 @@ For flake-parts, extend `inputs.nixpkgs.lib` before passing `inputs` to `mkFlake
         packages.default = lib.mk_force pkgs.hello;
       };
 
-      imports = map inputs.nix_snake_case.lib.snake_import [
+      imports = map inputs.nix-casino.lib.snake_import [
         ./module.nix
       ];
     });
@@ -534,7 +546,7 @@ For flake-parts, extend `inputs.nixpkgs.lib` before passing `inputs` to `mkFlake
 ```nix
 { inputs, ... }:
 {
-  imports = map inputs.nix_snake_case.lib.snake_import [
+  imports = map inputs.nix-casino.lib.snake_import [
     ./module-one.nix
     ./module-two.nix
   ];
@@ -554,21 +566,33 @@ Inside an imported file:
 
 ## Library
 
-### `to_snake_case`
+The library exposes three generic primitives. Style-specific functions are thin wrappers around them, see the [naming table](#naming-conventions).
 
-Converts a `camelCase` string to `snake_case`:
+### `toCase`
+
+Converts a camelCase string using explicit style arguments.
 
 ```nix
-to_snake_case "parseJSONFile"
+inputs.nix-casino.lib.toCase {
+  scream = false;
+  keepAcronyms = false;
+  capitalize = false;
+  sep = "_";
+} "parseJSONFile"
 # "parse_json_file"
 ```
 
-### `snakify_attrs`
+### `casifyAttrs`
 
-Adds `snake_case` aliases to an attribute set recursively:
+Adds aliases to an attribute set recursively.
 
 ```nix
-snakify_attrs {
+inputs.nix-casino.lib.casifyAttrs {
+  scream = false;
+  keepAcronyms = false;
+  capitalize = false;
+  sep = "_";
+} {
   target = pkgs.lib;
   keepOriginal = true;
   depth = 0;
@@ -587,25 +611,35 @@ A matching `skip` path prevents recursion into its value, but the attribute itse
 
 Attribute names pointing to sets containing `outPath` or `__functor` are still renamed or aliased normally. The sets themselves are left untouched: their attributes are neither renamed nor aliased, and their values are not traversed recursively.
 
-### `snake_import`
+### `caseImport`
 
-Imports a Nix expression file using a scope with `snake_case` aliases for builtins and primops, and propagates that scope through nested imports.
+Imports a Nix expression file using a scope with aliases for builtins and primops, and propagates that scope through nested imports.
 
-### Other Naming Conventions
+```nix
+inputs.nix-casino.lib.caseImport {
+  scream = false;
+  keepAcronyms = false;
+  capitalize = false;
+  sep = "_";
+} ./module.nix
+```
 
-The following functions provide identical behavior for other naming conventions:
+### Naming Conventions
 
-| Case Style | `to_snake_case` | `snakify_attrs` | `snake_import` |
+The following functions provide identical behavior for all naming conventions:
+
+| Case Style | `toCase` wrapper | `casifyAttrs` wrapper | `caseImport` wrapper |
 | :--- | :--- | :--- | :--- |
-| `PascalCase` | `ToPascalCase` | `PascalifyAttrs` | `PascalImport` |
-| `PascalCase` (keep acronyms) | `ToPascalCaseKeepAcronyms` | `PascalifyAttrsKeepAcronyms` | `PascalImportKeepAcronyms` |
+| `snake_case` | `to_snake_case` | `snakify_attrs` | `snake_import` |
 | `snake_case` (keep acronyms) | `to_snake_case_keep_acronyms` | `snakify_attrs_keep_acronyms` | `snake_import_keep_acronyms` |
-| `SCREAMING_SNAKE_CASE` | `TO_SCREAMING_SNAKE_CASE` | `SCREAMING_SNAKIFY_ATTRS` | `SCREAMING_SNAKE_IMPORT` |
 | `kebab-case` | `to-kebab-case` | `kebabify-attrs` | `kebab-import` |
 | `kebab-case` (keep acronyms) | `to-kebab-case-keep-acronyms` | `kebabify-attrs-keep-acronyms` | `kebab-import-keep-acronyms` |
-| `COBOL-CASE` | `TO-COBOL-CASE` | `COBOLIFY-ATTRS` | `COBOL-IMPORT` |
+| `SCREAMING_SNAKE_CASE` | `TO_SCREAMING_SNAKE_CASE` | `SCREAMING_SNAKIFY_ATTRS` | `SCREAMING_SNAKE_IMPORT` |
+| `PascalCase` | `ToPascalCase` | `PascalifyAttrs` | `PascalImport` |
+| `PascalCase` (keep acronyms) | `ToPascalCaseKeepAcronyms` | `PascalifyAttrsKeepAcronyms` | `PascalImportKeepAcronyms` |
 | `Train-Case` | `To-Train-Case` | `Trainify-Attrs` | `Train-Import` |
 | `Train-Case` (keep acronyms) | `To-Train-Case-Keep-Acronyms` | `Trainify-Attrs-Keep-Acronyms` | `Train-Import-Keep-Acronyms` |
+| `COBOL-CASE` | `TO-COBOL-CASE` | `COBOLIFY-ATTRS` | `COBOL-IMPORT` |
 | `flatcase` | `toflatcase` | `flatifyattrs` | `flatimport` |
 | `flatcase` (keep acronyms) | `toflatcasekeepacronyms` | `flatifyattrskeepacronyms` | `flatimportkeepacronyms` |
 | `UPPERFLATCASE` | `TOUPPERFLATCASE` | `UPPERFLATIFYATTRS` | `UPPERFLATIMPORT` |
