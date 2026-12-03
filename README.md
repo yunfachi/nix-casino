@@ -14,6 +14,8 @@
 
 > Have you ever wanted to use snake_case in Nix? No? Neither do I. Anyway, here it is.
 
+## Showcase
+
 Here is an example for snake_case:
 
 <table>
