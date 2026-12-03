@@ -78,6 +78,7 @@
   <g transform="translate(88 0)" mask="url(#slot-drum-mask)">
     <g class="slot-motion" filter="url(#slot-motion-blur)">
       <g class="slot-reel">
+        <use xlink:href="#slot-strip" y="-480" />
         <use xlink:href="#slot-strip" y="0" />
         <use xlink:href="#slot-strip" y="480" />
         <use xlink:href="#slot-strip" y="960" />
