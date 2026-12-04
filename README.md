@@ -576,10 +576,10 @@ Converts a camelCase string using explicit style arguments.
 
 ```nix
 inputs.nix-casino.lib.toCase {
-  scream = false;
+  uppercase = false;
   keepAcronyms = false;
-  capitalize = false;
-  sep = "_";
+  capitalizeWords = false;
+  separator = "_";
 } "parseJSONFile"
 # "parse_json_file"
 ```
@@ -590,10 +590,10 @@ Adds aliases to an attribute set recursively.
 
 ```nix
 inputs.nix-casino.lib.casifyAttrs {
-  scream = false;
+  uppercase = false;
   keepAcronyms = false;
-  capitalize = false;
-  sep = "_";
+  capitalizeWords = false;
+  separator = "_";
 } {
   target = pkgs.lib;
   keepOriginal = true;
@@ -619,10 +619,10 @@ Imports a Nix expression file using a scope with aliases for builtins and primop
 
 ```nix
 inputs.nix-casino.lib.caseImport {
-  scream = false;
+  uppercase = false;
   keepAcronyms = false;
-  capitalize = false;
-  sep = "_";
+  capitalizeWords = false;
+  separator = "_";
 } ./module.nix
 ```
 

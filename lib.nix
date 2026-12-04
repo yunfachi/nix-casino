@@ -70,104 +70,104 @@ let
     else
       toUpper (builtins.substring 0 1 part) + toLower (builtins.substring 1 (len - 1) part);
 
-  styleArgs = {
+  caseStyles = {
     snakeCase = {
-      scream = false;
+      uppercase = false;
       keepAcronyms = false;
-      capitalize = false;
-      sep = "_";
+      capitalizeWords = false;
+      separator = "_";
     };
     snakeCaseKeepAcronyms = {
-      scream = false;
+      uppercase = false;
       keepAcronyms = true;
-      capitalize = false;
-      sep = "_";
+      capitalizeWords = false;
+      separator = "_";
     };
     pascalCase = {
-      scream = false;
+      uppercase = false;
       keepAcronyms = false;
-      capitalize = true;
-      sep = "";
+      capitalizeWords = true;
+      separator = "";
     };
     pascalCaseKeepAcronyms = {
-      scream = false;
+      uppercase = false;
       keepAcronyms = true;
-      capitalize = true;
-      sep = "";
+      capitalizeWords = true;
+      separator = "";
     };
     screamingSnakeCase = {
-      scream = true;
+      uppercase = true;
       keepAcronyms = false;
-      capitalize = false;
-      sep = "_";
+      capitalizeWords = false;
+      separator = "_";
     };
     kebabCase = {
-      scream = false;
+      uppercase = false;
       keepAcronyms = false;
-      capitalize = false;
-      sep = "-";
+      capitalizeWords = false;
+      separator = "-";
     };
     kebabCaseKeepAcronyms = {
-      scream = false;
+      uppercase = false;
       keepAcronyms = true;
-      capitalize = false;
-      sep = "-";
+      capitalizeWords = false;
+      separator = "-";
     };
     cobolCase = {
-      scream = true;
+      uppercase = true;
       keepAcronyms = false;
-      capitalize = false;
-      sep = "-";
+      capitalizeWords = false;
+      separator = "-";
     };
     trainCase = {
-      scream = false;
+      uppercase = false;
       keepAcronyms = false;
-      capitalize = true;
-      sep = "-";
+      capitalizeWords = true;
+      separator = "-";
     };
     trainCaseKeepAcronyms = {
-      scream = false;
+      uppercase = false;
       keepAcronyms = true;
-      capitalize = true;
-      sep = "-";
+      capitalizeWords = true;
+      separator = "-";
     };
     flatCase = {
-      scream = false;
+      uppercase = false;
       keepAcronyms = false;
-      capitalize = false;
-      sep = "";
+      capitalizeWords = false;
+      separator = "";
     };
     flatCaseKeepAcronyms = {
-      scream = false;
+      uppercase = false;
       keepAcronyms = true;
-      capitalize = false;
-      sep = "";
+      capitalizeWords = false;
+      separator = "";
     };
     upperFlatCase = {
-      scream = true;
+      uppercase = true;
       keepAcronyms = false;
-      capitalize = false;
-      sep = "";
+      capitalizeWords = false;
+      separator = "";
     };
   };
 
   toCase =
     {
-      scream,
+      uppercase,
       keepAcronyms,
-      capitalize,
-      sep,
+      capitalizeWords,
+      separator,
       ...
     }:
     string:
     let
       transformPart =
         part:
-        if scream then
+        if uppercase then
           toUpper part
         else if keepAcronyms && builtins.match "[A-Z]{2,}.*" part != null then
           part
-        else if capitalize then
+        else if capitalizeWords then
           toCapitalize part
         else
           toLower part;
@@ -184,7 +184,7 @@ let
               if builtins.isList subPart then
                 [
                   (builtins.elemAt subPart 0)
-                  [ sep ]
+                  [ separator ]
                   (builtins.elemAt subPart 1)
                 ]
               else if subPart == "" then
@@ -222,10 +222,10 @@ let
 
   casifyAttrs =
     {
-      scream,
+      uppercase,
       keepAcronyms,
-      capitalize,
-      sep,
+      capitalizeWords,
+      separator,
       ...
     }@args:
     {
@@ -298,10 +298,10 @@ let
 
   caseImport =
     {
-      scream,
+      uppercase,
       keepAcronyms,
-      capitalize,
-      sep,
+      capitalizeWords,
+      separator,
       ...
     }@args:
     let
@@ -369,55 +369,55 @@ in
 {
   inherit casifyAttrs toCase caseImport;
 
-  snakify_attrs = casifyAttrs styleArgs.snakeCase;
-  to_snake_case = toCase styleArgs.snakeCase;
-  snake_import = caseImport styleArgs.snakeCase;
+  snakify_attrs = casifyAttrs caseStyles.snakeCase;
+  to_snake_case = toCase caseStyles.snakeCase;
+  snake_import = caseImport caseStyles.snakeCase;
 
-  snakify_attrs_keep_acronyms = casifyAttrs styleArgs.snakeCaseKeepAcronyms;
-  to_snake_case_keep_acronyms = toCase styleArgs.snakeCaseKeepAcronyms;
-  snake_import_keep_acronyms = caseImport styleArgs.snakeCaseKeepAcronyms;
+  snakify_attrs_keep_acronyms = casifyAttrs caseStyles.snakeCaseKeepAcronyms;
+  to_snake_case_keep_acronyms = toCase caseStyles.snakeCaseKeepAcronyms;
+  snake_import_keep_acronyms = caseImport caseStyles.snakeCaseKeepAcronyms;
 
-  PascalifyAttrs = casifyAttrs styleArgs.pascalCase;
-  ToPascalCase = toCase styleArgs.pascalCase;
-  PascalImport = caseImport styleArgs.pascalCase;
+  PascalifyAttrs = casifyAttrs caseStyles.pascalCase;
+  ToPascalCase = toCase caseStyles.pascalCase;
+  PascalImport = caseImport caseStyles.pascalCase;
 
-  PascalifyAttrsKeepAcronyms = casifyAttrs styleArgs.pascalCaseKeepAcronyms;
-  ToPascalCaseKeepAcronyms = toCase styleArgs.pascalCaseKeepAcronyms;
-  PascalImportKeepAcronyms = caseImport styleArgs.pascalCaseKeepAcronyms;
+  PascalifyAttrsKeepAcronyms = casifyAttrs caseStyles.pascalCaseKeepAcronyms;
+  ToPascalCaseKeepAcronyms = toCase caseStyles.pascalCaseKeepAcronyms;
+  PascalImportKeepAcronyms = caseImport caseStyles.pascalCaseKeepAcronyms;
 
-  SCREAMING_SNAKIFY_ATTRS = casifyAttrs styleArgs.screamingSnakeCase;
-  TO_SCREAMING_SNAKE_CASE = toCase styleArgs.screamingSnakeCase;
-  SCREAMING_SNAKE_IMPORT = caseImport styleArgs.screamingSnakeCase;
+  SCREAMING_SNAKIFY_ATTRS = casifyAttrs caseStyles.screamingSnakeCase;
+  TO_SCREAMING_SNAKE_CASE = toCase caseStyles.screamingSnakeCase;
+  SCREAMING_SNAKE_IMPORT = caseImport caseStyles.screamingSnakeCase;
 
-  kebabify-attrs = casifyAttrs styleArgs.kebabCase;
-  to-kebab-case = toCase styleArgs.kebabCase;
-  kebab-import = caseImport styleArgs.kebabCase;
+  kebabify-attrs = casifyAttrs caseStyles.kebabCase;
+  to-kebab-case = toCase caseStyles.kebabCase;
+  kebab-import = caseImport caseStyles.kebabCase;
 
-  kebabify-attrs-keep-acronyms = casifyAttrs styleArgs.kebabCaseKeepAcronyms;
-  to-kebab-case-keep-acronyms = toCase styleArgs.kebabCaseKeepAcronyms;
-  kebab-import-keep-acronyms = caseImport styleArgs.kebabCaseKeepAcronyms;
+  kebabify-attrs-keep-acronyms = casifyAttrs caseStyles.kebabCaseKeepAcronyms;
+  to-kebab-case-keep-acronyms = toCase caseStyles.kebabCaseKeepAcronyms;
+  kebab-import-keep-acronyms = caseImport caseStyles.kebabCaseKeepAcronyms;
 
-  COBOLIFY-ATTRS = casifyAttrs styleArgs.cobolCase;
-  TO-COBOL-CASE = toCase styleArgs.cobolCase;
-  COBOL-IMPORT = caseImport styleArgs.cobolCase;
+  COBOLIFY-ATTRS = casifyAttrs caseStyles.cobolCase;
+  TO-COBOL-CASE = toCase caseStyles.cobolCase;
+  COBOL-IMPORT = caseImport caseStyles.cobolCase;
 
-  Trainify-Attrs = casifyAttrs styleArgs.trainCase;
-  To-Train-Case = toCase styleArgs.trainCase;
-  Train-Import = caseImport styleArgs.trainCase;
+  Trainify-Attrs = casifyAttrs caseStyles.trainCase;
+  To-Train-Case = toCase caseStyles.trainCase;
+  Train-Import = caseImport caseStyles.trainCase;
 
-  Trainify-Attrs-Keep-Acronyms = casifyAttrs styleArgs.trainCaseKeepAcronyms;
-  To-Train-Case-Keep-Acronyms = toCase styleArgs.trainCaseKeepAcronyms;
-  Train-Import-Keep-Acronyms = caseImport styleArgs.trainCaseKeepAcronyms;
+  Trainify-Attrs-Keep-Acronyms = casifyAttrs caseStyles.trainCaseKeepAcronyms;
+  To-Train-Case-Keep-Acronyms = toCase caseStyles.trainCaseKeepAcronyms;
+  Train-Import-Keep-Acronyms = caseImport caseStyles.trainCaseKeepAcronyms;
 
-  flatifyattrs = casifyAttrs styleArgs.flatCase;
-  toflatcase = toCase styleArgs.flatCase;
-  flatimport = caseImport styleArgs.flatCase;
+  flatifyattrs = casifyAttrs caseStyles.flatCase;
+  toflatcase = toCase caseStyles.flatCase;
+  flatimport = caseImport caseStyles.flatCase;
 
-  flatifyattrskeepacronyms = casifyAttrs styleArgs.flatCaseKeepAcronyms;
-  toflatcasekeepacronyms = toCase styleArgs.flatCaseKeepAcronyms;
-  flatimportkeepacronyms = caseImport styleArgs.flatCaseKeepAcronyms;
+  flatifyattrskeepacronyms = casifyAttrs caseStyles.flatCaseKeepAcronyms;
+  toflatcasekeepacronyms = toCase caseStyles.flatCaseKeepAcronyms;
+  flatimportkeepacronyms = caseImport caseStyles.flatCaseKeepAcronyms;
 
-  UPPERFLATIFYATTRS = casifyAttrs styleArgs.upperFlatCase;
-  TOUPPERFLATCASE = toCase styleArgs.upperFlatCase;
-  UPPERFLATIMPORT = caseImport styleArgs.upperFlatCase;
+  UPPERFLATIFYATTRS = casifyAttrs caseStyles.upperFlatCase;
+  TOUPPERFLATCASE = toCase caseStyles.upperFlatCase;
+  UPPERFLATIMPORT = caseImport caseStyles.upperFlatCase;
 }
